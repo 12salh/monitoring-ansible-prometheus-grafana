@@ -1,0 +1,12 @@
+- hosts: production,DR
+  roles:
+    - node_exporter
+
+- hosts: production
+  roles:
+    - prometheus
+
+- hosts: DR
+  roles:
+    - grafana
+

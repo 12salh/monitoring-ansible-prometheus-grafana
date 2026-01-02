@@ -1,0 +1,29 @@
+- name: Create Prometheus dirs
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - /etc/prometheus
+    - /var/lib/prometheus
+
+- name: Copy prometheus config
+  template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+
+- name: Copy prometheus systemd service
+  copy:
+    src: container-prometheus.service
+    dest: /etc/systemd/system/container-prometheus.service
+
+- name: Reload systemd
+  systemd:
+    daemon_reload: yes
+
+- name: Enable and start prometheus
+  systemd:
+    name: container-prometheus
+    enabled: yes
+    state: started
+

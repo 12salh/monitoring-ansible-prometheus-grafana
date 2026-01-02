@@ -1,0 +1,16 @@
+- name: Copy node_exporter systemd service
+  copy:
+    src: container-node_exporter.service
+    dest: /etc/systemd/system/container-node_exporter.service
+    mode: '0644'
+
+- name: Reload systemd
+  systemd:
+    daemon_reload: yes
+
+- name: Enable and start node_exporter
+  systemd:
+    name: container-node_exporter
+    enabled: yes
+    state: started
+

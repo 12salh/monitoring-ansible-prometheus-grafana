@@ -1,0 +1,15 @@
+- name: Copy grafana systemd service
+  copy:
+    src: container-grafana.service
+    dest: /etc/systemd/system/container-grafana.service
+
+- name: Reload systemd
+  systemd:
+    daemon_reload: yes
+
+- name: Enable and start grafana
+  systemd:
+    name: container-grafana
+    enabled: yes
+    state: started
+

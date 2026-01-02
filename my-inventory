@@ -1,0 +1,13 @@
+[production]
+Node1
+
+[DR]
+Node2
+
+#[cairo]
+#centOS
+
+[all:vars]
+ansible_user=mohamed
+ansible_become=true
+

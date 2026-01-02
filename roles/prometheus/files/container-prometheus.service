@@ -1,0 +1,23 @@
+[Unit]
+Description=Prometheus Container
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Restart=always
+ExecStart=/usr/bin/podman run \
+  --name prometheus \
+  --replace \
+  -p 9095:9090 \
+  -v /etc/prometheus:/etc/prometheus:Z \
+  -v /var/lib/prometheus:/prometheus:Z \
+  docker.io/prom/prometheus:latest \
+  --config.file=/etc/prometheus/prometheus.yml \
+  --storage.tsdb.path=/prometheus
+
+ExecStop=/usr/bin/podman stop prometheus
+ExecStopPost=/usr/bin/podman rm -f prometheus
+
+[Install]
+WantedBy=multi-user.target
+
