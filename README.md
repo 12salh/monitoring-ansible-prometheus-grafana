@@ -1,3 +1,43 @@
-# 📊 Automated Monitoring Stack using Ansible, Podman, Prometheus & Grafana
-This project implements a **complete monitoring stack** using **Ansible** and **Podman** without Kubernetes. It automates the deployment of **Node Exporter**, **Prometheus**, and **Grafana** across multiple Linux nodes with **persistent containers** that survive reboots. **Goal:** Demonstrate real-world **DevOps practices** such as infrastructure automation, configuration management, observability, and service persistence. **Architecture:** Node1 (Production) ✅ Node Exporter, ✅ Prometheus | Node2 (DR) ✅ Node Exporter, ✅ Grafana. Prometheus collects metrics from Node Exporter on all nodes, while Grafana visualizes metrics using Prometheus as a data source. **Technologies Used:** Ansible, Podman, Prometheus, Node Exporter, Grafana, Docker Hub. **Project Structure:** monitoring-project/ ├─ inventory/my-inventory ├─ group_vars/all.yml ├─ roles/node_exporter/tasks/main.yml ├─ roles/prometheus/tasks/main.yml ├─ roles/prometheus/files/prometheus.yml ├─ roles/grafana/tasks/main.yml ├─ site.yml └─ README.md. **Deployment Steps:** 1) Clone the repository: `git clone https://github.com/your-username/monitoring-project.git && cd monitoring-project` 2) Run the Ansible playbook: `ansible-playbook site.yml -i inventory/my-inventory`. **Container Persistence:** All containers use `--restart=always` ensuring they automatically start after node reboot, no need to re-run the playbook, production-ready. **Access URLs:** Prometheus → `http://<Node1-IP>:9095`, Grafana → `http://<Node2-IP>:3000`. Grafana default credentials: Username: `admin`, Password: `admin`. **Grafana Configuration:** Add Prometheus as a data source → Settings → Data Sources → Add Data Source → Prometheus → URL: `http://<Node1-IP>:9095` → Save & Test. **Sample PromQL Queries:** CPU usage: `100 - (avg by (instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)`, Memory usage: `(node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100`, Disk usage: `100 - (node_filesystem_free_bytes / node_filesystem_size_bytes * 100)`. **Key DevOps Concepts Demonstrated:** Role-based Ansible design, idempotent automation, container lifecycle management using Podman, monitoring & observability, production & DR separation, persistent services across reboots. **Suitable For:** DevOps Engineers, Cloud Engineers, SRE roles, Technical interviews, Portfolio projects. **Future Improvements:** Add Alertmanager, secure services using TLS, auto-provision Grafana dashboards, integrate CI/CD pipeline, use Ansible Vault for secrets. **Author:** Mohamed – DevOps / Cloud / Linux Engineer
+# 🚀 Automated Monitoring Stack: Ansible + Podman
 
+This project automates the deployment of a complete monitoring stack (Prometheus, Grafana, and Node Exporter) across multiple Linux nodes without Kubernetes.
+
+---
+
+## 🏗️ Architecture Overview
+- **Node1 (Production):** Node Exporter, Prometheus, Grafana.
+- **Node2 (DR):** Node Exporter.
+- **Flow:** Prometheus scrapes metrics from all nodes; Grafana visualizes data via Prometheus data source.
+
+---
+
+## 📁 Project Structure
+```text
+monitoring-project/
+├── inventory/my-inventory
+├── group_vars/all.yml
+├── roles/
+│   ├── node_exporter/tasks/main.yml
+│   ├── prometheus/tasks/main.yml
+│   ├── prometheus/files/prometheus.yml
+│   └── grafana/tasks/main.yml
+├── site.yml
+└── README.md
+
+## 🚀 Deployment Steps
+1. Clone the repository:
+git clone https://github.com/your-username/monitoring-project.git && cd monitoring-project
+2. Run the Ansible playbook:
+ansible-playbook site.yml -i inventory/my-inventory
+
+## 🛠️ Access & Configuration
+• Prometheus: http://<Node1-IP>:9090
+• Grafana: http://<Node1-IP>:3000 (Default: admin / admin)
+Sample PromQL Query (CPU Usage):
+100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+## ✨ Key DevOps Concepts
+• Infrastructure Automation: Role-based Ansible design.
+• Container Persistence: Using --restart=always to survive node reboots.
+• Observability: Full system metrics collection and visualization.
+## 👨‍💻 Author
+Mohamed - DevOps / Cloud / Linux Engineer
