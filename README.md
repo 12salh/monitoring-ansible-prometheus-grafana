@@ -15,12 +15,31 @@ This project implements a complete monitoring stack using **Ansible** and **Podm
 project-monitor-stack/
 ├── ansible.cfg
 ├── my-inventory
-├── site.yml
-└── roles/
-    ├── common/
-    ├── node_exporter/
-    ├── prometheus/
-    └── grafana/
+├── README.md
+├── roles
+│   ├── common
+│   │   └── tasks
+│   │       └── main.yml
+│   ├── grafana
+│   │   ├── files
+│   │   │   └── container-grafana.service
+│   │   └── tasks
+│   │       └── main.yml
+│   ├── node_exporter
+│   │   ├── files
+│   │   │   └── container-node_exporter.service
+│   │   ├── tasks
+│   │   │   └── main.yml
+│   │   └── templates
+│   │       └── node_exporter.service.j2
+│   └── prometheus
+│       ├── files
+│       │   └── container-prometheus.service
+│       ├── tasks
+│       │   └── main.yml
+│       └── templates
+│           └── prometheus.yml.j2
+└── site.yml
 
 ---
 
